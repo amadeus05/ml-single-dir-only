@@ -1,0 +1,31 @@
+database_path: "./data/ml.sqlite3"
+feature_output_path: "./data/features/features_1h.parquet"
+base_url: "https://fapi.binance.com"
+start_date: "2022-01-01"
+end_date: "2025-12-30"
+symbols:
+  - "SOLUSDT"
+  - "ETHUSDT"
+  - "BTCUSDT"
+  - "BNBUSDT"
+  - "XRPUSDT"
+  - "DOGEUSDT"
+  - "ATOMUSDT"
+  - "SUIUSDT"
+  - "DOTUSDT"
+  - "AVAXUSDT"
+  - "UNIUSDT"
+  - "TRXUSDT"
+  - "SEIUSDT"
+timeframe: "1h"
+label_horizon: 8
+label_entry_mode: "next_open"
+tp_atr_multiple: 3.0
+sl_atr_multiple: 1.5
+fee_bps: 4.0
+enable_market_features: true
+enable_cross_sectional_features: true
+warmup_candles: 2000
+request_limit: 1500
+min_request_delay_seconds: 0.25
+request_timeout_seconds: 30.0

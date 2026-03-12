@@ -1,0 +1,37 @@
+feature_data_path: "./data/features/features_1h.parquet"
+warmup_candles: 1500
+model_dir: "./data/models/lgbm_tradeability"
+output_dir: "./data/backtests/lgbm_tradeability"
+primary_target: "mfe_ge_1_5"
+secondary_target: "mfe_h_atr"
+direction: "long"
+training_mode: "all_rows"
+enabled_setup_types:
+  - "breakout"
+  - "pullback"
+  - "squeeze"
+excluded_symbols:
+  - "BTCUSDT"
+holding_period_bars: 8
+tp_atr_multiple: 1.5
+sl_atr_multiple: 1.0
+selection_mode: "threshold"
+composite_formula: "rank_sum"
+top_k_per_timestamp: 1
+min_probability: 0.70
+min_predicted_return: null
+primary_score_min: 0.65
+secondary_score_min: null
+initial_balance: 100.0
+risk_per_trade: 0.01
+leverage: 3.0
+commission_rate: 0.0004
+fee_bps: 4.0
+slippage_rate: 0.0
+max_positions: 1
+max_concurrent_positions: 3
+one_position_per_symbol: true
+cooldown_bars_after_exit: 0
+portfolio_mode: "baseline"
+start_date: "2025-09-01"
+end_date: "2026-01-30"

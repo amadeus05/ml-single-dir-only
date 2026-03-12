@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test / cache
+.pytest_cache/
+.pytest-tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter / notebooks
+.ipynb_checkpoints/
+
+# Local IDE / editor
+.idea/
+.vscode/
+*.code-workspace
+
+# OS / local junk
+Thumbs.db
+Desktop.ini
+
+# Project-generated artifacts
+data/
+project-export.txt
+
+# Logs / reports
+*.log

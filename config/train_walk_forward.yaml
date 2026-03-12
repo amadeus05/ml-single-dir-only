@@ -1,0 +1,49 @@
+trainer:
+  dataset_path: "./data/features/features_1h.parquet"
+  output_dir: "./data/models/lgbm_v2_walk_forward"
+  timestamp_col: "timestamp"
+  sample_ready_col: "labels_ready"
+  symbol_col: "symbol"
+  include_symbol_id: true
+  exclude_feature_columns:
+    - "atr_14"
+  dropna_target: true
+  purge_bars: 8
+  training_mode: "all_rows"
+  train_on_candidates_only: false
+  enabled_setup_types:
+    - "breakout"
+    - "pullback"
+    - "squeeze"
+  random_state: 42
+  n_estimators: 1000
+  learning_rate: 0.03
+  num_leaves: 31
+  max_depth: -1
+  min_child_samples: 50
+  subsample: 0.9
+  colsample_bytree: 0.9
+  reg_alpha: 0.0
+  reg_lambda: 0.0
+  early_stopping_rounds: 100
+
+targets:
+  - name: "dir_up_h"
+    task_type: "classifier"
+    eval_metric: "binary_logloss"
+    class_weight: "balanced"
+  - name: "mfe_h_atr"
+    task_type: "regressor"
+    eval_metric: "l2"
+  - name: "mae_h_atr"
+    task_type: "regressor"
+    eval_metric: "l2"
+
+split:
+  start: "2024-01-01"
+  train_window: "335D"
+  valid_window: "90D"
+  test_window: "92D"
+  step_window: "92D"
+  purge_bars: 8
+  n_folds: 3
