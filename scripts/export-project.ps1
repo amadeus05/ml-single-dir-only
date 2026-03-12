@@ -6,6 +6,7 @@ param(
         ".venv",
         "__pycache__",
         ".pytest_cache",
+        ".pytest-tmp",
         "node_modules",
         "dist",
         "build",
@@ -104,7 +105,8 @@ try {
     $writer.WriteLine("Root: $resolvedRoot")
     $writer.WriteLine("")
 
-    $files = Get-ChildItem -Path $resolvedRoot -File -Recurse | Sort-Object FullName
+    $files = Get-ChildItem -Path $resolvedRoot -File -Recurse -ErrorAction SilentlyContinue |
+        Sort-Object FullName
 
     foreach ($file in $files) {
         $relativePath = Get-RelativePathSafe -BasePath $resolvedRoot -TargetPath $file.FullName
